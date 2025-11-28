@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run build)",
+      "Bash(move \"(dashboard)\" \"(app)\")",
+      "Bash(tree /F /A C:UsersgldsaOneDriveDesktopgrupoaceleradorjuridicoia)",
+      "Bash(curl:*)",
+      "Bash(ls:*)",
+      "Bash(npx tsc:*)",
+      "Bash(wc:*)",
+      "Bash(NODE_OPTIONS=\"--max-old-space-size=4096\" npm run build)",
+      "Bash(Get-ChildItem -Recurse -Name -Exclude node_modules,.next,.git)",
+      "Bash(Where-Object { $_ -notmatch 'node_modules|\\.next|\\.git' })",
+      "Bash(rm:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

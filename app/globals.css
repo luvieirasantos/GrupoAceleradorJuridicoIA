@@ -1,0 +1,166 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+
+  /* Paleta Personalizada - Orion Prospect AI */
+  --violet-royal: #6A0DAD;
+  --lavender-soft: #D8BFD8;
+  --indigo-deep: #4B0082;
+  --cyan-light: #00FFFF;
+  --aqua-soft: #7FFFD4;
+  --gray-light: #F5F5F5;
+  --gray-dark: #333333;
+  --white-pure: #FFFFFF;
+  --green-emerald: #2ECC71;
+  --yellow-gold: #F1C40F;
+  --red-scarlet: #E74C3C;
+
+  /* Cores do sistema baseadas na paleta */
+  --background: var(--white-pure);
+  --foreground: var(--gray-dark);
+  --card: var(--white-pure);
+  --card-foreground: var(--gray-dark);
+  --popover: var(--white-pure);
+  --popover-foreground: var(--gray-dark);
+  --primary: var(--violet-royal);
+  --primary-foreground: var(--white-pure);
+  --secondary: var(--lavender-soft);
+  --secondary-foreground: var(--indigo-deep);
+  --muted: var(--gray-light);
+  --muted-foreground: var(--gray-dark);
+  --accent: var(--cyan-light);
+  --accent-foreground: var(--indigo-deep);
+  --destructive: var(--red-scarlet);
+  --border: var(--lavender-soft);
+  --input: var(--lavender-soft);
+  --ring: var(--violet-royal);
+  --chart-1: var(--violet-royal);
+  --chart-2: var(--cyan-light);
+  --chart-3: var(--indigo-deep);
+  --chart-4: var(--aqua-soft);
+  --chart-5: var(--lavender-soft);
+  --sidebar: var(--white-pure);
+  --sidebar-foreground: var(--gray-dark);
+  --sidebar-primary: var(--violet-royal);
+  --sidebar-primary-foreground: var(--white-pure);
+  --sidebar-accent: var(--lavender-soft);
+  --sidebar-accent-foreground: var(--indigo-deep);
+  --sidebar-border: var(--lavender-soft);
+  --sidebar-ring: var(--violet-royal);
+}
+
+.dark {
+  /* Dark mode adaptado à paleta */
+  --background: var(--indigo-deep);
+  --foreground: var(--white-pure);
+  --card: var(--gray-dark);
+  --card-foreground: var(--white-pure);
+  --popover: var(--gray-dark);
+  --popover-foreground: var(--white-pure);
+  --primary: var(--lavender-soft);
+  --primary-foreground: var(--indigo-deep);
+  --secondary: var(--indigo-deep);
+  --secondary-foreground: var(--lavender-soft);
+  --muted: var(--gray-dark);
+  --muted-foreground: var(--lavender-soft);
+  --accent: var(--aqua-soft);
+  --accent-foreground: var(--indigo-deep);
+  --destructive: var(--red-scarlet);
+  --border: rgba(216, 191, 216, 0.2);
+  --input: rgba(216, 191, 216, 0.3);
+  --ring: var(--lavender-soft);
+  --chart-1: var(--lavender-soft);
+  --chart-2: var(--aqua-soft);
+  --chart-3: var(--cyan-light);
+  --chart-4: var(--violet-royal);
+  --chart-5: var(--indigo-deep);
+  --sidebar: var(--gray-dark);
+  --sidebar-foreground: var(--white-pure);
+  --sidebar-primary: var(--violet-royal);
+  --sidebar-primary-foreground: var(--white-pure);
+  --sidebar-accent: var(--indigo-deep);
+  --sidebar-accent-foreground: var(--lavender-soft);
+  --sidebar-border: rgba(216, 191, 216, 0.2);
+  --sidebar-ring: var(--lavender-soft);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Animações customizadas para a página de login */
+@keyframes blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
